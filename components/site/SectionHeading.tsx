@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
+import { Eyebrow } from "./Eyebrow";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -10,7 +11,7 @@ interface SectionHeadingProps {
   align?: "left" | "center";
 }
 
-/** Consistent section header: pill eyebrow, bold sans headline, muted lede. */
+/** Section header in the hero's voice: pill eyebrow, two-line editorial headline (the .text-glow phrase drops to an italic second line), muted lede. */
 export function SectionHeading({ eyebrow, title, lede, className, align = "left" }: SectionHeadingProps) {
   return (
     <Reveal
@@ -20,15 +21,8 @@ export function SectionHeading({ eyebrow, title, lede, className, align = "left"
         className
       )}
     >
-      <p
-        className={cn(
-          "mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
-        )}
-      >
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]" />
-        {eyebrow}
-      </p>
-      <h2 className="font-display text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-[3.5rem]">
+      <Eyebrow className="mb-6">{eyebrow}</Eyebrow>
+      <h2 className="title-split font-display text-[2.7rem] text-foreground sm:text-6xl lg:text-[4.6rem]">
         {title}
       </h2>
       {lede && (

@@ -1,4 +1,5 @@
 import { Marquee } from "@/components/ui/marquee";
+import { Star } from "@/components/site/Eyebrow";
 import { projects } from "@/lib/projects";
 
 /** Every technology used across the real builds in lib/projects.ts — no borrowed logos. */
@@ -6,17 +7,24 @@ const stack = Array.from(new Set(projects.flatMap((p) => p.stack)));
 
 export function TechMarquee() {
   return (
-    <section aria-label="Technologies we ship with" className="border-y border-white/[0.06] bg-white/[0.015] py-8">
-      <p className="mb-6 text-center text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-        The stack behind our shipped builds
-      </p>
+    <section aria-label="Technologies we ship with" className="relative overflow-hidden border-y border-border py-10">
+      <div className="mb-7 flex items-center justify-center gap-4 text-[15px] tracking-[-0.01em] text-muted-foreground">
+        <span aria-hidden="true" className="h-0.5 w-7 rounded-full bg-[#d9d7d2]" />
+        <p>
+          The stack behind our <span className="font-display text-[1.15em] italic text-foreground">shipped builds</span>
+        </p>
+        <span aria-hidden="true" className="h-0.5 w-7 rounded-full bg-[#d9d7d2]" />
+      </div>
+      <Star className="animate-twinkle absolute left-[6%] top-8 hidden h-4 w-4 text-foreground lg:block" />
+      <Star className="animate-twinkle absolute right-[6%] top-9 hidden h-5 w-5 text-foreground [animation-delay:1.1s] lg:block" />
       <div className="relative">
         <Marquee pauseOnHover className="[--duration:40s] [--gap:0.75rem]">
-          {stack.map((tech) => (
+          {stack.map((tech, i) => (
             <span
               key={tech}
-              className="rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-2 font-mono text-sm text-foreground/75"
+              className={`glass-panel inline-flex items-center gap-2 rounded-full! px-4 py-2 text-sm font-medium tracking-[-0.01em] text-foreground/80 ${i % 2 ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}
             >
+              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${["ic-g", "ic-p", "ic-o", "ic-b", "ic-k", "ic-t"][i % 6]}`} />
               {tech}
             </span>
           ))}

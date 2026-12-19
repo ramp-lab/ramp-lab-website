@@ -6,7 +6,9 @@ import { Reveal } from "@/components/site/Reveal";
 import { FinalCta } from "@/components/site/FinalCta";
 import { ProductMock } from "@/components/work/ProductMock";
 import { PageHero } from "@/components/site/PageHero";
-import { MagicCard } from "@/components/ui/magic-card";
+import { Star } from "@/components/site/Eyebrow";
+import { CornerNote, FloatingNote, StackIcon } from "@/components/site/HeroKit";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -25,6 +27,20 @@ const mockFor = (slug: string) =>
     | "doctor-practice"
     | "agency-landing";
 
+const TILES = ["ic-g", "ic-p", "ic-o", "ic-b", "ic-k", "ic-t"];
+
+/** A product mock in a rounded glass frame, sized for the ring stage (stage pixels). */
+function HeroMock() {
+  const featured = projects.find((p) => p.featured) ?? projects[0];
+  return (
+    <div className="card-glass w-[470px] rounded-[26px] p-2.5">
+      <div className="h-[330px] overflow-hidden rounded-[18px] [mask-image:linear-gradient(to_bottom,black_78%,transparent)]">
+        <ProductMock variant={mockFor(featured.slug)} className="rounded-[18px] text-left" />
+      </div>
+    </div>
+  );
+}
+
 export default function WorkPage() {
   return (
     <>
@@ -33,32 +49,115 @@ export default function WorkPage() {
         eyebrow="Work"
         title={<>Selected products <span className="text-glow">built by RampLab.</span></>}
         lede="Real software, engineered end to end — from architecture and UX to deployment. Each build below links to a case study with the problem, the approach, and the engineering behind it."
+        stage={{
+          badge: "SELECTED WORK • REAL BUILDS • ",
+          ring: [
+            { title: "AI", text: "Legal analytics" },
+            { title: "Desktop", text: "GST invoicing" },
+            { title: "LMS", text: "ProIQ Academy" },
+            { title: "ATS", text: "Resume checker" },
+            { title: "Mobile", text: "LYK Social" },
+            { title: "Health", text: "Practice app" },
+          ],
+          center: <HeroMock />,
+          notes: {
+            left: {
+              icon: "wave",
+              title: (
+                <>
+                  {projects.length} products,
+                  <br />
+                  end to end.
+                </>
+              ),
+              text: (
+                <>
+                  Architecture and UX
+                  <br />
+                  to deployment.
+                </>
+              ),
+            },
+            right: {
+              icon: "stack",
+              title: (
+                <>
+                  Each build links
+                  <br />
+                  to a case study.
+                </>
+              ),
+              text: (
+                <>
+                  Problem, approach,
+                  <br />
+                  engineering.
+                </>
+              ),
+            },
+          },
+          corners: {
+            left: (
+              <>
+                AI, SaaS, desktop,
+                <br />
+                web and mobile.
+              </>
+            ),
+            right: (
+              <>
+                Walkthroughs shared
+                <br />
+                on intro calls.
+              </>
+            ),
+          },
+        }}
       />
 
-      <section aria-label="All projects">
-        <div className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 lg:pb-28">
-          <ol className="grid gap-4 md:grid-cols-2">
-            {projects.map((project, i) => (
-              <Reveal as="li" key={project.slug} delay={(i % 2) * 80} className="h-full">
-                <Link href={`/work/${project.slug}`} className="group block h-full">
-                  <MagicCard
-                    gradientColor="rgba(52,211,153,0.08)"
-                    gradientFrom="#34d399"
-                    gradientTo="#22d3ee"
-                    className="h-full rounded-2xl"
-                  >
-                    <article className="flex h-full flex-col p-3">
-                      <div className="pointer-events-none h-56 overflow-hidden rounded-xl border border-white/[0.06] [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
-                        <ProductMock
-                          variant={mockFor(project.slug)}
-                          className="origin-top scale-[0.92] rounded-xl border-0 transition-transform duration-500 group-hover:scale-95"
+      <section aria-label="All projects" className="relative overflow-hidden">
+        <div className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 lg:pb-28 lg:pt-16">
+          <ol className="grid gap-x-6 gap-y-6 md:grid-cols-2 lg:gap-y-10">
+            {projects.map((project, i) => {
+              const right = i % 2 === 1;
+              return (
+                <Reveal as="li" key={project.slug} delay={(i % 2) * 80} className={cn("h-full", right && "md:mt-20")}>
+                  <Link href={`/work/${project.slug}`} className="group block h-full rounded-3xl">
+                    <article className="card-glass card-glass-hover flex h-full flex-col p-3">
+                      {/* tilted mock with an overlapping note */}
+                      <div className="relative">
+                        <div className="h-60 overflow-hidden rounded-2xl bg-secondary p-5 shadow-[inset_0_0_0_1px_var(--border)] lg:h-72 lg:p-7">
+                          <div
+                            className={cn(
+                              "pointer-events-none transition-transform duration-500 lg:group-hover:rotate-0 lg:group-hover:scale-[1.02]",
+                              right ? "lg:rotate-[2.2deg]" : "lg:-rotate-[2.2deg]"
+                            )}
+                          >
+                            <ProductMock
+                              variant={mockFor(project.slug)}
+                              className="rounded-xl shadow-[inset_0_0_0_1px_#ebe9e4,0_24px_40px_-24px_rgba(40,35,25,0.4)]"
+                            />
+                          </div>
+                        </div>
+                        <FloatingNote
+                          rotate={right ? -6 : 6}
+                          float={right ? "a" : "b"}
+                          delay={150}
+                          className={cn("absolute -bottom-8 z-10 hidden w-[200px] lg:block", right ? "-left-5" : "-right-5")}
+                          cardClassName="p-5"
+                          icon={<StackIcon tiles={[TILES[i % 6], TILES[(i + 1) % 6], TILES[(i + 2) % 6]]} />}
+                          title={project.category}
+                          text={project.stack.slice(0, 3).join(" · ")}
                         />
                       </div>
-                      <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
-                        <p className="inline-flex w-fit rounded-full border border-accent/25 bg-accent/[0.07] px-3 py-1 text-xs font-medium text-accent">
-                          {project.category}
-                        </p>
-                        <h2 className="mt-4 font-display text-2xl group-hover:text-accent sm:text-3xl">
+
+                      <div className="flex flex-1 flex-col px-4 pb-4 pt-6 lg:pt-12">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs text-muted-foreground">{project.index}</span>
+                          <span aria-hidden="true" className="h-0.5 w-5 rounded-full bg-[#d9d7d2]" />
+                          <span className="text-[13px] font-medium text-foreground/80 lg:hidden">{project.category}</span>
+                        </div>
+                        <h2 className="mt-3 font-display text-[1.9rem] leading-[1.02] tracking-[-0.045em] sm:text-[2.3rem]">
                           {project.name}
                         </h2>
                         <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{project.summary}</p>
@@ -67,29 +166,35 @@ export default function WorkPage() {
                             {project.stack.slice(0, 4).map((tech) => (
                               <li
                                 key={tech}
-                                className="rounded-full border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-muted-foreground"
+                                className="rounded-full bg-background px-2.5 py-1 font-mono text-[11px] text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)]"
                               >
                                 {tech}
                               </li>
                             ))}
                           </ul>
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-colors group-hover:bg-accent">
-                            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#141414] text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.5)]">
+                            <ArrowUpRight
+                              aria-hidden="true"
+                              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
                             <span className="sr-only">Read case study</span>
                           </span>
                         </div>
                       </div>
                     </article>
-                  </MagicCard>
-                </Link>
-              </Reveal>
-            ))}
+                  </Link>
+                </Reveal>
+              );
+            })}
           </ol>
 
-          <Reveal className="mt-10">
-            <div className="rounded-2xl border border-white/[0.08] bg-card/60 p-7 sm:p-10">
-              <h2 className="font-display text-2xl">A note on evidence</h2>
-              <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+          <Reveal className="relative mt-24 lg:mt-36">
+            <Star className="animate-twinkle absolute left-[4%] top-2 hidden h-5 w-5 text-foreground lg:block" />
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 className="title-split font-display text-[2.6rem] sm:text-6xl lg:text-[4.2rem]">
+                A note on <span className="text-glow">evidence.</span>
+              </h2>
+              <p className="mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">
                 We don&rsquo;t publish client names, testimonials, or metrics we
                 can&rsquo;t verify. What you see here — the products, the problems
                 they solve, and the engineering behind them — is the actual record
@@ -97,6 +202,11 @@ export default function WorkPage() {
                 architecture are shared on intro calls under NDA where required.
               </p>
             </div>
+            <CornerNote className="absolute bottom-0 right-[3%] hidden text-left lg:flex">
+              The actual record
+              <br />
+              of what we&rsquo;ve built.
+            </CornerNote>
           </Reveal>
         </div>
       </section>
