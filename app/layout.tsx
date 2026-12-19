@@ -1,14 +1,22 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Inter, Newsreader, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { Navbar } from '@/components/site/Navbar'
+import { Footer } from '@/components/site/Footer'
 import './globals.css'
 
-const instrumentSerif = Instrument_Serif({
+const inter = Inter({
   subsets: ["latin"],
-  weight: "400",
+  variable: '--font-inter'
+});
+
+// Editorial display serif (variable, with the optical-size axis the Orbit hero uses).
+const newsreader = Newsreader({
+  subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: '--font-instrument-serif'
+  axes: ["opsz"],
+  variable: '--font-newsreader'
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -68,12 +76,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
+        >
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        {children}
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
         <Analytics />
       </body>
     </html>

@@ -1,60 +1,55 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
-
-/* Single fixed theme: "Overstory" forest daylight. Paper background, dark ink,
-   leaf green accent, lime highlight. Matches the homepage landing (.ovs-root). */
+/* Single fixed theme: light editorial (from the Orbit hero) — warm paper, ink-black type,
+   Newsreader serif display with italic accents, soft glass cards, lime/violet icon accents. */
 :root {
   color-scheme: light;
-  --background: #f4f6f0;
-  --foreground: #10150d;
-  --card: #ffffff;
-  --card-foreground: #10150d;
-  --popover: #ffffff;
-  --popover-foreground: #10150d;
-  --primary: #10150d;
-  --primary-foreground: #f4f6f0;
-  --secondary: #e9eee1;
-  --secondary-foreground: #10150d;
-  --muted: #e9eee1;
-  --muted-foreground: #4b5546;
-  --accent: #3d6a12;
-  --accent-foreground: #f4f6f0;
-  --lime: #c4dc52;
-  --mist: #e6eff5;
-  --forest: #0e1a10;
-  --glow-from: #3d6a12;
-  --glow-to: #6f9a2a;
+  --background: #fbfaf7;
+  --foreground: #121212;
+  --card: #fdfdfc;
+  --card-foreground: #121212;
+  --popover: #fdfdfc;
+  --popover-foreground: #121212;
+  --primary: #141414;
+  --primary-foreground: #fbfaf7;
+  --secondary: #f1efea;
+  --secondary-foreground: #121212;
+  --muted: #f1efea;
+  --muted-foreground: #6f6e6a;
+  /* Accent: deep lime for text/icons (AA on paper); --highlight is the soft lime fill. */
+  --accent: #4d7c0f;
+  --accent-foreground: #fbfaf7;
+  --highlight: #e2fc94;
+  --glow-from: #acdf40;
+  --glow-to: #9c84f4;
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: #f4f6f0;
-  --border: rgba(16, 21, 13, 0.12);
-  --input: rgba(16, 21, 13, 0.16);
-  --ring: #3d6a12;
-  --chart-1: #3d6a12;
-  --chart-2: #6f9a2a;
-  --chart-3: #c4dc52;
-  --chart-4: #4b5546;
-  --chart-5: #e9eee1;
+  --destructive-foreground: #fbfaf7;
+  --border: #ebe9e4;
+  --input: #ebe9e4;
+  --ring: #141414;
+  --chart-1: #acdf40;
+  --chart-2: #9c84f4;
+  --chart-3: #ff964a;
+  --chart-4: #5e8ff0;
+  --chart-5: #38c4a2;
   --radius: 0.75rem;
-  --sidebar: #f4f6f0;
-  --sidebar-foreground: #10150d;
-  --sidebar-primary: #10150d;
-  --sidebar-primary-foreground: #f4f6f0;
-  --sidebar-accent: #e9eee1;
-  --sidebar-accent-foreground: #10150d;
-  --sidebar-border: rgba(16, 21, 13, 0.12);
-  --sidebar-ring: #3d6a12;
+  --sidebar: #fbfaf7;
+  --sidebar-foreground: #121212;
+  --sidebar-primary: #141414;
+  --sidebar-primary-foreground: #fbfaf7;
+  --sidebar-accent: #f1efea;
+  --sidebar-accent-foreground: #121212;
+  --sidebar-border: #ebe9e4;
+  --sidebar-ring: #6f6e6a;
 }
 
 @theme inline {
-  --font-sans: 'Inter Display', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: var(--font-instrument-serif), 'Bodoni Moda', 'Didot', 'Bodoni 72', 'Playfair Display', serif;
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
-  --font-display: 'Inter Display', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --color-lime: var(--lime);
-  --color-mist: var(--mist);
-  --color-forest: var(--forest);
+  --font-serif: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --font-display: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --color-highlight: var(--highlight);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -145,8 +140,8 @@
     scroll-behavior: smooth;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--highlight);
+    color: var(--foreground);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -168,28 +163,159 @@
 }
 
 @layer utilities {
+  /* Editorial serif display type */
   .font-display {
-    font-family: var(--font-display);
+    font-family: var(--font-newsreader), 'Newsreader', Georgia, serif;
     font-weight: 500;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.035em;
   }
-  /* Key phrases: the landing's serif voice in leaf green */
+  /* Accent phrase in headlines: italic serif (replaces the old gradient text) */
   .text-glow {
-    font-family: var(--font-serif);
+    font-family: var(--font-newsreader), 'Newsreader', Georgia, serif;
     font-style: italic;
     font-weight: 400;
-    letter-spacing: -0.02em;
-    color: var(--accent);
+    letter-spacing: -0.03em;
   }
-  /* Small section label, like the landing's numbered kicker */
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--muted-foreground);
+
+  /* Soft paper "glass" card, as on the Orbit hero's floating notes */
+  .card-glass {
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, #fdfdfc, #f8f7f3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 0 0 1px rgba(0, 0, 0, 0.045),
+      0 22px 40px -26px rgba(40, 35, 25, 0.28);
+  }
+  .card-glass-hover {
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .card-glass-hover:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 30px 50px -28px rgba(40, 35, 25, 0.35);
+  }
+  /* Glossy gradient icon tiles (Orbit hero's ring cards) */
+  .icon-tile {
+    display: grid;
+    place-items: center;
+    border-radius: 0.6rem;
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .ic-g { background: linear-gradient(150deg, #e2fc94, #acdf40); color: #1d2a05; }
+  .ic-p { background: linear-gradient(150deg, #d2c3ff, #9c84f4); }
+  .ic-o { background: linear-gradient(150deg, #ffc996, #ff964a); }
+  .ic-b { background: linear-gradient(150deg, #b9d4ff, #5e8ff0); }
+  .ic-k { background: linear-gradient(150deg, #ffc0d2, #ef6f98); }
+  .ic-t { background: linear-gradient(150deg, #a8f0de, #38c4a2); }
+
+  @keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0); }
+    50% { transform: scale(0.78) rotate(45deg); }
+  }
+  .animate-twinkle {
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  /* ---- Hero kit: the Orbit hero's motifs as reusable pieces (see components/site/HeroKit.tsx) ---- */
+
+  /* Two-line editorial headline: the .text-glow phrase drops to its own italic line, as in the hero. */
+  .title-split {
+    letter-spacing: -0.06em;
+    line-height: 0.92;
+    text-wrap: balance;
+    font-variation-settings: 'opsz' 72;
+  }
+  .title-split .text-glow {
+    display: block;
+    letter-spacing: -0.055em;
+  }
+
+  /* Metallic glass panel — the hero ring's cards */
+  .glass-panel {
+    border-radius: 0.9rem;
+    background: linear-gradient(100deg, #efefed, #f8f8f7 42%, #e3e3e1);
+    box-shadow:
+      inset 0 0 0 1px #fff,
+      inset 0 -14px 24px rgba(0, 0, 0, 0.04),
+      0 18px 36px -26px rgba(40, 35, 25, 0.3);
+  }
+
+  /* Floating note card — the hero's tilted cards. --r is the tilt; it softens below lg. */
+  .note-card {
+    --r: 0deg;
+    --r-eff: calc(var(--r) * 0.35);
+    position: relative;
+    border-radius: 1.5rem;
+    background: #fdfdfc;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 0 0 1px rgba(0, 0, 0, 0.035),
+      0 22px 40px -22px rgba(40, 35, 25, 0.28);
+    transform: rotate(var(--r-eff));
+  }
+  @media (min-width: 1024px) {
+    .note-card { --r-eff: var(--r); }
+  }
+  .note-pre { opacity: 0; }
+  .note-in { animation: note-pop 1.1s cubic-bezier(0.2, 1.25, 0.35, 1) both; }
+  .note-float-a { animation: note-float-a 6s ease-in-out 1.2s infinite; }
+  .note-float-b { animation: note-float-b 6.8s ease-in-out 1.6s infinite; }
+  @keyframes note-pop {
+    from { opacity: 0; transform: rotate(calc(var(--r-eff) * 2.4)) translate(-24px, 18px) scale(0.88); filter: blur(8px); }
+    to { opacity: 1; transform: rotate(var(--r-eff)); filter: none; }
+  }
+  @keyframes note-float-a {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50% { translate: 0 -9px; rotate: -1.2deg; }
+  }
+  @keyframes note-float-b {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50% { translate: 0 -8px; rotate: 1.4deg; }
+  }
+
+  /* Equaliser "wave" icon from the hero's left card */
+  .wave-icon b { width: 2px; border-radius: 2px; background: #151515; animation: wave-eq 1.2s ease-in-out infinite; }
+  .wave-icon b:nth-child(1) { height: 5px; animation-delay: -0.2s; }
+  .wave-icon b:nth-child(2) { height: 11px; animation-delay: -0.5s; }
+  .wave-icon b:nth-child(3) { height: 16px; animation-delay: -0.1s; }
+  .wave-icon b:nth-child(4) { height: 11px; animation-delay: -0.7s; }
+  .wave-icon b:nth-child(5) { height: 5px; animation-delay: -0.35s; }
+  @keyframes wave-eq { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } }
+
+  /* Connector line that draws in, then carries a travelling pulse */
+  .conn path { fill: none; }
+  .conn .conn-base {
+    stroke: #cfcdc8;
+    stroke-width: 1.1;
+    stroke-dasharray: var(--len, 1000px);
+    stroke-dashoffset: var(--len, 1000px);
+    transition: stroke-dashoffset 1.3s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  .conn.conn-in .conn-base { stroke-dashoffset: 0; }
+  .conn .conn-pulse {
+    stroke: #8f8d88;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 26px 4000px;
+    opacity: 0;
+  }
+  .conn.conn-in .conn-pulse { animation: conn-pulse 5.5s cubic-bezier(0.45, 0, 0.3, 1) 1.4s infinite both; }
+  @keyframes conn-pulse {
+    0% { stroke-dashoffset: 26px; opacity: 0; }
+    8% { opacity: 1; }
+    55% { opacity: 1; }
+    70%, 100% { stroke-dashoffset: calc(var(--len, 1000px) * -1); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .conn .conn-base { transition: none; stroke-dashoffset: 0; }
+    .conn .conn-pulse { display: none; }
+    .note-pre { opacity: 1; }
+    .note-in, .note-float-a, .note-float-b { animation: none; }
   }
 
   /* Scroll reveal — activated by Reveal component via IntersectionObserver.
@@ -197,29 +323,25 @@
      because the hidden state is only applied with .reveal-hidden). */
   .reveal {
     transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal-hidden {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(18px);
+    filter: blur(8px);
   }
   @media (prefers-reduced-motion: reduce) {
     .reveal-hidden {
       opacity: 1;
       transform: none;
+      filter: none;
     }
   }
 
-  /* Subtle engineering grid backdrop */
-  .bg-blueprint {
-    background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
   .bg-dotgrid {
-    background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 9%, transparent) 1px, transparent 1px);
+    background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 10%, transparent) 1px, transparent 1px);
     background-size: 28px 28px;
   }
 }
